@@ -1,0 +1,6 @@
+test/
+
+# Qt Creator / CMake build output
+build/
+.qtcreator/
+*.user

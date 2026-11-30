@@ -1,0 +1,59 @@
+#ifndef MAINWINDOW_H
+#define MAINWINDOW_H
+
+#include <QMainWindow>
+#include <QPaintEvent>
+
+QT_BEGIN_NAMESPACE
+namespace Ui {
+class MainWindow;
+}
+QT_END_NAMESPACE
+
+class PaintField;
+class QAction;
+class QActionGroup;
+
+class MainWindow : public QMainWindow
+{
+    Q_OBJECT
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override;
+
+public:
+    explicit MainWindow(QWidget *parent = nullptr);
+    ~MainWindow() override;
+
+private:
+    Ui::MainWindow *ui;
+    PaintField *paintField;
+    QAction *pointAction = nullptr;
+    QAction *lineAction = nullptr;
+    QAction *rectAction = nullptr;
+    QAction *ellipseAction = nullptr;
+
+    QActionGroup *shapeGroup = nullptr;
+
+    QAction *exitAction = nullptr;
+    QAction *aboutAction = nullptr;
+
+    QAction *currentShapeAction = nullptr;
+
+    QString onNotify(QAction *action) const;
+
+    void createActions();
+    void createMenus();
+    void createToolBar();
+
+private slots:
+    void onPointTool();
+    void onLineTool();
+    void onRectTool();
+    void onEllipseTool();
+    void onExit();
+    void onAbout();
+    void onInitMenuPopup();
+
+};
+#endif // MAINWINDOW_H
