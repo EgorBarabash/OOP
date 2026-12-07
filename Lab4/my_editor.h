@@ -3,7 +3,7 @@
 
 #include <QPoint>
 
-class Shape;      // forward declaration
+class Shape;   
 class QPainter;
 
 class MyEditor {

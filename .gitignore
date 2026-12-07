@@ -4,3 +4,5 @@ test/
 build/
 .qtcreator/
 *.user
+
+*.mp4
